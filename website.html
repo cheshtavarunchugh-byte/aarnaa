@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      width: 330px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 24px;
+    }
+
+    p {
+      color: #555;
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .next {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    .yes {
+      background-color: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background-color: #ddd;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="box"></div>
+
+  <script>
+    let slide = 0;
+
+    const slides = [
+      `
+        <h1>Hey Yuvaan 🌸</h1>
+        <p>I made something small for you</p>
+        <button class="next" onclick="nextSlide()">Next →</button>
+      `,
+      `
+        <h1>Just a thought 💭</h1>
+        <p>Some people make days a little nicer without even trying</p>
+        <button class="next" onclick="nextSlide()">Next →</button>
+      `,
+      `
+        <h1>So I was wondering… 💌</h1>
+        <p>Before Valentine’s Day comes</p>
+        <button class="next" onclick="nextSlide()">Next →</button>
+      `,
+      `
+        <h1>Will you be my Valentine? 💖</h1>
+        <button class="yes" onclick="yesClicked()">Yes 💕</button>
+        <button class="no" onclick="noClicked()">No 🙂</button>
+      `
+    ];
+
+    function showSlide() {
+      document.getElementById("box").innerHTML = slides[slide];
+    }
+
+    function nextSlide() {
+      slide++;
+      showSlide();
+    }
+
+    function yesClicked() {
+      document.getElementById("box").innerHTML = `
+        <h1>YAY 💕</h1>
+        <p>This made me smile a lot 🌹<br>
+        Happy Valentine’s 💌</p>
+      `;
+    }
+
+    function noClicked() {
+      document.getElementById("box").innerHTML = `
+        <h1>Alright 🙂</h1>
+        <p>See you next year 💫</p>
+      `;
+    }
+
+    showSlide();
+  </script>
+
+</body>
+</html>
